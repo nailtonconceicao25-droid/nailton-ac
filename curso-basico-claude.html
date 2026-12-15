@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso Básico de Claude — Apostila Completa</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE9;
+      --surface-code: #1E1D1B;
+      --ink: #1F1E1D;
+      --ink-muted: #5C5852;
+      --ink-soft: #857F77;
+      --accent: #C96442;
+      --accent-dark: #A54B2D;
+      --accent-soft: #F9EAE4;
+      --blue: #2B5B84;
+      --blue-soft: #EBF2F7;
+      --green: #2E6F4E;
+      --green-soft: #EAF4EE;
+      --amber: #9A6315;
+      --amber-soft: #FDF3E2;
+      --border: #E5DFD6;
+      --shadow: 0 2px 10px rgba(31, 30, 29, 0.05);
+      --radius: 12px;
+      --sidebar-w: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15.5px;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #E48F6E);
+      z-index: 1000;
+      transition: width 0.12s ease;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px 28px;
+      overflow-y: auto;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px 9px 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .nav-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+      padding-left: 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      line-height: 1.35;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .nav-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .nav-link.active .nav-num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .sidebar-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      border-color: #CFC7BB;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 36px 44px 72px;
+      max-width: 1080px;
+    }
+
+    /* Hero Cover */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FBF3EE 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 38px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 100, 66, 0.13) 0%, rgba(201, 100, 66, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2.15rem;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      font-size: 1.03rem;
+      color: var(--ink-muted);
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .meta-stat {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .meta-stat .label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .meta-stat .value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Overview Grid */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 1.48rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .lesson-duration {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--ink);
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h4 {
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin: 14px 0 6px;
+    }
+
+    p {
+      margin-bottom: 11px;
+      color: var(--ink);
+    }
+
+    ul, ol {
+      margin: 8px 0 14px 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    code {
+      font-family: Consolas, 'Cascadia Code', 'Fira Code', monospace;
+      font-size: 0.87em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #8A3319;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+
+    .mini-card h4 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mini-card p,
+    .mini-card ul {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0 16px;
+      font-size: 0.93rem;
+    }
+
+    .callout.tip {
+      border-left-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .callout.info {
+      border-left-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Prompt / Code Blocks */
+    .prompt-box {
+      background: var(--surface-code);
+      color: #F4F1EA;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 14px 0 16px;
+      position: relative;
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #D2CBBF;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .prompt-box pre {
+      white-space: pre-wrap;
+      font-family: Consolas, 'Cascadia Code', monospace;
+      color: #F4F1EA;
+      margin: 0;
+    }
+
+    /* Flow Diagram */
+    .flow-diagram {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 16px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 140px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      position: relative;
+    }
+
+    .flow-step .step-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+
+    .flow-step span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: block;
+      line-height: 1.4;
+    }
+
+    /* File tree */
+    .tree {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 0.86rem;
+      line-height: 1.7;
+      margin: 12px 0 16px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    /* Timestamps */
+    .timestamps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .ts-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .ts-chip:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .ts-time {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .lesson-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main {
+        margin-left: 0;
+        padding: 72px 18px 48px;
+      }
+      .mobile-bar {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 54px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        z-index: 45;
+      }
+      .hero-meta, .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      @page {
+        size: A4;
+        margin: 11mm 12mm 12mm 12mm;
+      }
+
+      html {
+        font-size: 9.2pt;
+      }
+
+      body {
+        background: #FFFFFF;
+        color: #1A1A1A;
+        line-height: 1.48;
+      }
+
+      .progress-bar,
+      .sidebar,
+      .mobile-bar,
+      .copy-btn,
+      .search-box,
+      .no-print {
+        display: none !important;
+      }
+
+      .main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .hero {
+        box-shadow: none;
+        border: 1.2px solid #D8D0C5;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        break-inside: avoid;
+      }
+
+      .hero h1 {
+        font-size: 18pt;
+        margin-bottom: 6px;
+      }
+
+      .hero-lead {
+        font-size: 9.5pt;
+        margin-bottom: 10px;
+      }
+
+      .hero-meta {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .meta-stat {
+        padding: 8px 10px;
+      }
+
+      .section-card {
+        box-shadow: none;
+        border: 1px solid #D8D0C5;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        break-before: page;
+        break-inside: avoid;
+      }
+
+      #visao-geral.section-card {
+        break-before: auto;
+      }
+
+      .section-header {
+        padding-bottom: 9px;
+        margin-bottom: 10px;
+      }
+
+      .section-header h2 {
+        font-size: 13.5pt;
+      }
+
+      h3 {
+        font-size: 10.5pt;
+        margin: 11px 0 6px;
+      }
+
+      p, ul, ol {
+        margin-bottom: 7px;
+      }
+
+      li {
+        margin-bottom: 3px;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 8px 0 10px;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin: 8px 0 10px;
+      }
+
+      .mini-card {
+        padding: 10px 11px;
+      }
+
+      .flow-diagram {
+        gap: 7px;
+        margin: 8px 0 10px;
+      }
+
+      .flow-step {
+        padding: 8px 10px;
+        min-width: 0;
+      }
+
+      .callout {
+        padding: 9px 12px;
+        margin: 9px 0 10px;
+      }
+
+      .table-wrap {
+        margin: 8px 0 10px;
+      }
+
+      th, td {
+        padding: 6px 9px;
+        font-size: 8.6pt;
+      }
+
+      .tree {
+        white-space: pre-wrap;
+        overflow: visible;
+        font-size: 8pt;
+        line-height: 1.45;
+        padding: 10px 12px;
+        margin: 8px 0 10px;
+      }
+
+      .timestamps,
+      .lesson-footer-links {
+        margin-top: 9px;
+        padding-top: 8px;
+        gap: 6px;
+      }
+
+      .mini-card,
+      .callout,
+      .prompt-box,
+      .table-wrap,
+      .flow-step,
+      .tree {
+        break-inside: avoid;
+      }
+
+      .prompt-box {
+        background: #F4F1EB !important;
+        color: #1F1E1D !important;
+        border: 1px solid #CFC7BB;
+        padding: 10px 12px;
+        margin: 8px 0 10px;
+        font-size: 8.3pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .prompt-box pre {
+        color: #1F1E1D !important;
+      }
+
+      .prompt-header {
+        color: #5C5852 !important;
+        border-bottom-color: #D8D0C5 !important;
+        margin-bottom: 6px;
+        padding-bottom: 4px;
+      }
+
+      .lesson-pill,
+      .badge,
+      .callout,
+      th,
+      .meta-stat,
+      .mini-card,
+      .flow-step {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: #8A3B1E;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="mobile-bar">
+    <strong>Curso Básico de Claude</strong>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-outline" onclick="window.print()">Imprimir / PDF</button>
+      <button class="btn-primary" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">C</div>
+        <div>
+          <div class="brand-title">Curso Básico de Claude</div>
+          <div class="brand-sub">Apostila Completa • 7 Aulas</div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Buscar conceito, aula ou ferramenta..." />
+      </div>
+
+      <div>
+        <div class="nav-label">Sumário do Curso</div>
+        <ul class="nav-list" id="navList">
+          <li><a class="nav-link active" href="#visao-geral"><span class="nav-num">0</span>Visão Geral & Mapa</a></li>
+          <li><a class="nav-link" href="#aula-1"><span class="nav-num">1</span>Introdução ao Claude</a></li>
+          <li><a class="nav-link" href="#aula-2"><span class="nav-num">2</span>Artefatos: Apps & Dashboards</a></li>
+          <li><a class="nav-link" href="#aula-3"><span class="nav-num">3</span>Claude Cowork</a></li>
+          <li><a class="nav-link" href="#aula-4"><span class="nav-num">4</span>Claude no Excel & PowerPoint</a></li>
+          <li><a class="nav-link" href="#aula-5"><span class="nav-num">5</span>Integrações & MCP</a></li>
+          <li><a class="nav-link" href="#aula-6"><span class="nav-num">6</span>Claude Code do Zero ao Deploy</a></li>
+          <li><a class="nav-link" href="#aula-7"><span class="nav-num">7</span>Skills: Claude 10x Mais Inteligente</a></li>
+          <li><a class="nav-link" href="#recursos"><span class="nav-num">+</span>Links & Materiais Oficiais</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn-primary" onclick="window.print()">Exportar / Imprimir PDF</button>
+        <a class="btn-outline" href="https://drive.google.com/drive/folders/1IvziMqpbMJ2vQYAZc64hz6SRirwvClEj" target="_blank" rel="noopener">Arquivos do Curso (Drive)</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- HERO -->
+      <header class="hero">
+        <div class="hero-eyebrow">Hashtag Treinamentos • Hashtag No Code & IA</div>
+        <h1>Curso Básico de Claude — Material de Estudo Completo</h1>
+        <p class="hero-lead">
+          Guia estruturado a partir das 7 vídeo-aulas do minicurso ministrado por Rafael (Hashtag No Code &amp; IA). Reúne conceitos fundamentais, fluxos passo a passo, templates de prompts, boas práticas de segurança, integrações via MCP, desenvolvimento sem programar com Claude Code e criação de Skills reutilizáveis.
+        </p>
+
+        <div class="hero-meta">
+          <div class="meta-stat">
+            <div class="label">Carga Total</div>
+            <div class="value">7 Aulas (~2h 18m)</div>
+          </div>
+          <div class="meta-stat">
+            <div class="label">Modos do Claude</div>
+            <div class="value">Chat • Cowork • Code</div>
+          </div>
+          <div class="meta-stat">
+            <div class="label">Família de Modelos</div>
+            <div class="value">Haiku • Sonnet • Opus</div>
+          </div>
+          <div class="meta-stat">
+            <div class="label">Ecossistema</div>
+            <div class="value">Artefatos • MCP • Skills</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VISAO GERAL -->
+      <section class="section-card searchable" id="visao-geral">
+        <div class="section-header">
+          <div>
+            <span class="lesson-pill">Mapa do Curso</span>
+            <h2>Visão Geral da Trilha de Aprendizado</h2>
+          </div>
+          <span class="lesson-duration">Panorama das 7 Aulas</span>
+        </div>
+
+        <p>
+          O curso percorre uma jornada progressiva: começa entendendo o que é o Claude e seus três modos de operação, avança para a criação de aplicativos visuais com <strong>Artefatos</strong>, passa pela automação de arquivos locais com <strong>Cowork</strong> e integração nativa com <strong>Excel e PowerPoint</strong>, conecta aplicativos externos via <strong>MCP</strong>, constrói sistemas web completos com <strong>Claude Code</strong> e finaliza padronizando fluxos de trabalho com <strong>Skills</strong>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aula</th>
+                <th>Tema Central</th>
+                <th>Projeto / Aplicação Prática</th>
+                <th>Plano Necessário</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Aula 1</strong></td>
+                <td>Introdução ao ecossistema Claude</td>
+                <td>Instalação desktop/web, visão de modelos, conectores e menus</td>
+                <td>Gratuito / Pago</td>
+              </tr>
+              <tr>
+                <td><strong>Aula 2</strong></td>
+                <td>Artefatos (Apps e Dashboards)</td>
+                <td>Gerador de Paleta de Cores + Dashboard de Vendas a partir de CSV</td>
+                <td>Gratuito</td>
+              </tr>
+              <tr>
+                <td><strong>Aula 3</strong></td>
+                <td>Claude Cowork (Agente no PC)</td>
+                <td>Padronização de 20 PDFs de NFs + Relatório semanal Word + Dashboard</td>
+                <td>Plano Pago</td>
+              </tr>
+              <tr>
+                <td><strong>Aula 4</strong></td>
+                <td>Integração com Excel e PowerPoint</td>
+                <td>Análise em 5 etapas de inadimplência + 3 apresentações por audiência</td>
+                <td>Plano Pago + Office</td>
+              </tr>
+              <tr>
+                <td><strong>Aula 5</strong></td>
+                <td>Integrações Externas e MCP</td>
+                <td>Análise de planilha no Google Drive + Resumo e rascunhos no Gmail</td>
+                <td>Gratuito / Pago</td>
+              </tr>
+              <tr>
+                <td><strong>Aula 6</strong></td>
+                <td>Claude Code (Zero ao Deploy)</td>
+                <td>Cardápio digital "Burger da Hashtag" em React/Vite/Tailwind na Netlify</td>
+                <td>Plano Pago</td>
+              </tr>
+              <tr>
+                <td><strong>Aula 7</strong></td>
+                <td>Skills (Instruções Reutilizáveis)</td>
+                <td><code>Skill Creator</code>, <code>Canvas Design</code>, <code>Legal Advisor</code>, <code>Caveman</code> (economia de tokens)</td>
+                <td>Gratuito / Pago</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <span class="callout-title">Observação sobre pronúncia e nomenclatura no curso</span>
+          Ao longo das aulas, o instrutor menciona o nome <em>Claude</em> pronunciado como "Cloud" para diferenciar de "cloud" (nuvem) no sentido tradicional. O produto oficial é o <strong>Claude</strong>, desenvolvido pela <strong>Anthropic</strong> (<a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>).
+        </div>
+      </section>
+
+      <!-- AULA 1 -->
+      <section class="section-card searchable" id="aula-1">
+        <div class="section-header">
+          <div>
+            <span class="lesson-pill">Aula 01 • Fundamentos</span>
+            <h2>Introdução ao Claude: Modos, Modelos e Ecossistema</h2>
+          </div>
+          <span class="lesson-duration">13 min 30 s • Vídeo 1</span>
+        </div>
+
+        <p>
+          O <strong>Claude</strong> é um assistente de Inteligência Artificial desenvolvido pela <strong>Anthropic</strong> (empresa fundada por ex-líderes da OpenAI). Ele se destaca no mercado por dois pilares principais: <strong>privacidade e segurança de dados</strong> (os modelos não são treinados nos dados do usuário por padrão, reduzindo riscos de vazamento) e uma <strong>janela de contexto ampla</strong>, capaz de processar grandes volumes de informação com alta consistência.
+        </p>
+
+        <h3>1. Os Três Modos do Claude</h3>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4><span class="badge badge-accent">Modo 1</span> Claude Chat</h4>
+            <p>Uso conversacional semelhante ao ChatGPT: rascunhos de e-mail, resumos de documentos, tradução contextual, brainstorm de conteúdo, roteiros, planos de estudo e consulta rápida de conceitos.</p>
+          </div>
+          <div class="mini-card">
+            <h4><span class="badge badge-blue">Modo 2</span> Claude Code</h4>
+            <p>Agente de desenvolvimento e automação: cria fluxos n8n, sites (HTML, CSS, React), scripts em Python/JS, queries SQL, revisão/documentação de código, APIs e depuração de bugs.</p>
+          </div>
+          <div class="mini-card">
+            <h4><span class="badge badge-green">Modo 3</span> Claude Cowork</h4>
+            <p>Agente com acesso autorizado ao computador: organiza pastas e arquivos, gera relatórios semanais, preenche formulários, baixa faturas, atualiza planilhas e executa tarefas agendadas.</p>
+          </div>
+        </div>
+
+        <h3>2. Família de Modelos: Haiku, Sonnet e Opus</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Perfil</th>
+                <th>Consumo de Tokens</th>
+                <th>Quando Utilizar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Claude Haiku</strong></td>
+                <td>Mais rápido e leve</td>
+                <td>Mais econômico</td>
+                <td>Tarefas simples, classificações rápidas e respostas diretas com baixo custo.</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Sonnet</strong></td>
+                <td>Equilibrado (<em>Daily Driver</em>)</td>
+                <td>Intermediário</td>
+                <td>Uso diário: análises, criação de artefatos, textos, automações e código cotidiano.</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Opus</strong></td>
+                <td>Mais poderoso (ex.: Opus 4.7)</td>
+                <td>Maior consumo</td>
+                <td>Problemas complexos, arquitetura inicial de projetos, raciocínio profundo e múltiplas entregas pesadas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Plataformas, Interface e Recursos Principais</h3>
+        <ul>
+          <li><strong>Plataformas disponíveis:</strong> Navegador (<a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>), aplicativo Desktop (Windows e macOS), Mobile (Android e iOS) e API para desenvolvedores.</li>
+          <li><strong>Menu lateral esquerdo:</strong> reúne <em>Chats</em>, <em>Projetos</em>, <em>Artefatos</em> (mini-aplicativos), <em>Tarefas Agendadas</em>, <em>Dispatch</em> (enviar comandos do celular para executar no computador via Cowork) e sessões do <em>Claude Code</em>.</li>
+          <li><strong>Entrada por voz e anexos:</strong> possibilidade de ditar comandos por microfone e enviar arquivos para análise.</li>
+          <li><strong>Skills e Conectores:</strong> habilidades reutilizáveis que ensinam o Claude a trabalhar do seu jeito e centenas de conectores (Google Calendar, Gmail, Slack, Notion, Figma, Excalidraw, DocuSign, Gamma, n8n, Make, etc.).</li>
+          <li><strong>Planos:</strong> conta gratuita possui créditos/tokens limitados; recursos avançados como <em>Cowork</em>, suplementos de Excel/PowerPoint e maior limite de uso exigem plano pago.</li>
+        </ul>
+
+        <div class="timestamps">
+          <a class="ts-chip" href="https://www.youtube.com/watch?v=h7BzuuFIHIY&t=24s" target="_blank" rel="noopener"><span class="ts-time">00:24</span> O que é o Claude</a>
+          <a class="ts-chip" href="https://www.youtube.com/watch?v=h7BzuuFIHIY&t=48s" target="_blank" rel="noopener"><span class="ts-time">00:48</span> Modos Chat, Code e Cowork</a>
+          <a class="ts-chip" href="https://www.youtube.com/watch?v=h7BzuuFIHIY&t=199s" target="_blank" rel="noopener"><span class="ts-time">03:19</span> Segurança e Contexto</a>
+          <a class="ts-chip" href="https://www.youtube.com/watch?v=h7BzuuFIHIY&t=342s" target="_blank" rel="noopener"><span class="ts-time">05:42</span> Haiku, Sonnet e Opus</a>
+          <a class="ts-chip" href="https://www.youtube.com/watch?v=h7BzuuFIHIY&t=432s" target="_blank" rel="noopener"><span class="ts-time">07:12</span> Skills e Conectores</a>
+          <a class="ts-chip" href="https://www.youtube.com/watch?v=h7BzuuFIHIY&t=725s" target="_blank" rel="noopener"><span class="ts-time">12:05</span> Menu lateral e Dispatch</a>
+        </div>
+      </section>
+
+      <!-- AULA 2 -->
+      <section class="section-card searchable" id="aula-2">
+        <div class="section-header">
+          <div>
+            <span class="lesson-pill">Aula 02 • No-Code Visual</span>
+            <h2>Artefatos no Claude: Criando Apps e Dashboards sem Programar</h2>
+          </div>
+          <span class="lesson-duration">15 min 10 s • Vídeo 2</span>
+        </div>
+
+        <p>
+          <strong>Artefatos (Artifacts)</strong> permitem criar mini-aplicativos funcionais, painéis de KPI, CRMs, mapas interativos, formulários e dashboards financeiros diretamente na conversa — e publicá-los em um link web acessível para qualquer colega ou cliente, mesmo que não tenha conta no Claude.
+        </p>
+
+        <h3>1. Fluxo de Trabalho Recomendado</h3>
+        <div class="flow-diagram">
+          <div class="flow-step">
+            <div class="step-tag">Passo 1</div>
+            <strong>Reunir Dados</strong>
+            <span>Organize planilhas (CSV/Excel) ou defina sua ideia antes de pedir.</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Passo 2</div>
+            <strong>Descrever Prompt</strong>
+            <span>Use a estrutura em blocos (objetivo, visual, funções, dados, contexto).</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Passo 3</div>
+            <strong>Iterar &amp; Ajustar</strong>
+            <span>Peça ajustes de cores, tipos de gráficos e filtros na própria conversa.</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Passo 4</div>
+            <strong>Publicar Link</strong>
+            <span>Gere em React/HTML publicável e compartilhe via URL pública.</span>
+          </div>
+        </div>
+
+        <h3>2. Estrutura Ideal de Prompt para Artefatos</h3>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Template de Prompt — Criação de Artefatos</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">Copiar</button>
+          </div>
+          <pre>Crie um artefato em React/HTML publicável pelo Claude que funcione como [OBJETIVO / TIPO DE APP].
+
+- Estilo e referências visuais: [claro / dark / minimalista / inspirado no estilo visual do app X].
+- Funcionalidades principais: [listar ações, filtros, botões de editar/exportar].
+- Dados: [usar dados fictícios para validar layout OU analisar a planilha CSV em anexo].
+- Contexto de uso: [será usado em aula / apresentação executiva / acesso por clientes].
+- Extras: [animações suaves, responsivo para celular, botão de copiar códigos/exportar].</pre>
+        </div>
+
+        <h3>3. Exemplos Construídos na Aula e Dica Crucial de Publicação</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Exemplo A: Gerador de Paletas de Cores</h4>
+            <p>A partir de uma cor base, aplica a teoria das cores para gerar variações <strong>monocromática</strong>, <strong>análoga</strong>, <strong>complementar</strong>, <strong>triádica</strong> e <strong>split-complementar</strong>, com explicação teórica e cópia de códigos hexadecimais.</p>
+            <p style="margin-top:8px;"><a href="https://claude.ai/public/artifacts/ac5f4097-7c14-418c-888b-a694943a964d" target="_blank" rel="noopener">Abrir Artefato Publicado →</a></p>
+          </div>
+          <div class="mini-card">
+            <h4>Exemplo B: Dashboard Interativo de Vendas (CSV)</h4>
+            <p>Upload de um CSV de vendas (2025/2026) com prompt curto solicitando <strong>visual dark</strong> e formato <strong>React/HTML publicável</strong>. O Claude gera automaticamente filtros por vendedor/categoria, gráficos dinâmicos e tabela consolidada.</p>
+            <p style="margin-top:8px;"><a href="https://claude.ai/public/artifacts/8959f352-527d-4d5f-9f89-040f5c8542b8" target="_blank" rel="noopener">Abrir Dashboard Publicado →</a></p>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <span class="callout-title">Atenção ao publicar: Widget Inline vs. Artefato Publicável</span>
+          Se o Claude gerar o resultado apenas como um <em>widget inline</em> dentro do chat (sem o botão <strong>Publish / Publicar Artefato</strong> no canto superior direito), peça explicitamente: <em>"Recrie o artefato como React/HTML publicável pelo Claude"</em> (ou solicite o arquivo HTML para download).
+        </div>
+
+        <div class="lesson-footer-links">
+          <a href="https://dlp.hashtagtreinamentos.com/no-code/arquivo/download?curso=ia&id=1zLQmJgPfuvmRX5DNkkFSfIHuVTdFBoa6" target="_blank" rel="noopener">📁 Baixar CSV da Aula 2</a>
+          <a href="https://www.youtube.com/watch?v=jNtH1BO27MU" target="_blank" rel="noopener">▶ Assistir Aula 2 no YouTube</a>
+        </div>
+      </section>
+
+      <!-- AULA 3 -->
+      <section class="section-card searchable" id="aula-3">
+        <div class="section-header">
+          <div>
+            <span class="lesson-pill">Aula 03 • Agente Local</span>
+            <h2>Claude Cowork: O Agente que Opera seu Computador</h2>
+          </div>
+          <span class="lesson-duration">13 min 45 s • Vídeo 3</span>
+        </div>
+
+        <p>
+          Enquanto uma IA conversacional tradicional apenas responde perguntas e gera textos que você precisa copiar e colar manualmente, o <strong>Claude Cowork</strong> (disponível no aplicativo Desktop em <strong>planos pagos</strong>) atua como um <strong>agente autônomo</strong>: ele planeja etapas, cria instruções próprias (em arquivos <code>.md</code>), lê e modifica arquivos e entrega documentos prontos nas suas pastas locais.
+        </p>
+
+        <h3>1. Segurança, Permissões e Boas Práticas</h3>
+        <ul>
+          <li><strong>Acesso restrito por pasta:</strong> o Claude não vasculha o computador inteiro; você copia o caminho do diretório desejado e concede permissão específica quando solicitado.</li>
+          <li><strong>Regra de ouro de proteção:</strong> instrua explicitamente o agente a <em>nunca apagar arquivos</em> (apenas ler, criar, renomear ou organizar).</li>
+          <li><strong>Transparência (<em>Thinking</em>):</strong> é possível acompanhar cada passo do raciocínio, lista de arquivos encontrados e plano de execução em tempo real.</li>
+        </ul>
+
+        <h3>2. Casos de Uso Demonstrados</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Caso 1: Padronização de 20 Notas Fiscais (PDF)</h4>
+            <p>Ao pedir para padronizar nome e data de 20 PDFs na pasta, o Claude renomeou inicialmente 6 arquivos sem data no nome usando <code>xx</code> no mês. Em seguida, o instrutor pediu: <em>"Abra e analise o conteúdo desses PDFs para obter a data real"</em> — o agente leu os documentos, extraiu as datas e padronizou todos os 20 arquivos.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Caso 2: Consolidação Semanal (PDF + Excel → Word + Dashboard)</h4>
+            <p>A partir de uma pasta com extratos bancários em PDF e uma planilha Excel, o Cowork leu os 3 arquivos, consolidou os lançamentos em um <strong>relatório formatado em Word (<code>.docx</code>)</strong> dentro da mesma pasta e, na sequência, gerou um <strong>Artefato interativo</strong> para apresentação à gestão.</p>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <span class="callout-title">Outros usos poderosos do Cowork</span>
+          Organizar pasta de Downloads por projeto e data, transformar fotos de recibos em planilhas de despesas, realizar pesquisas no navegador Chrome e agendar rotinas semanais recorrentes.
+        </div>
+
+        <div class="lesson-footer-links">
+          <a href="https://dlp.hashtagtreinamentos.com/no-code/arquivo/download?curso=ia&id=148ISl50I3Q1yhxPPLJPhGtwEbm6zUYgL" target="_blank" rel="noopener">📁 Baixar Arquivos da Aula 3</a>
+          <a href="https://www.youtube.com/watch?v=yZ4ORrtBl34" target="_blank" rel="noopener">▶ Assistir Aula 3 no YouTube</a>
+        </div>
+      </section>
+
+      <!-- AULA 4 -->
+      <section class="section-card searchable" id="aula-4">
+        <div class="section-header">
+          <div>
+            <span class="lesson-pill">Aula 04 • Microsoft Office</span>
+            <h2>Integração Claude com Excel e PowerPoint</h2>
+          </div>
+          <span class="lesson-duration">34 min 17 s • Vídeo 4</span>
+        </div>
+
+        <p>
+          Por meio dos <strong>Suplementos (Add-ins)</strong> nativos no Microsoft Office (<em>Página Inicial → Suplementos → buscar "Claude"</em>), o Claude passa a enxergar abas, fórmulas, gráficos e slides diretamente dentro do Excel e do PowerPoint — e os dois agentes conseguem até <strong>trocar dados entre si automaticamente</strong>. Requer plano pago do Claude e versão do Office compatível com suplementos.
+        </p>
+
+        <h3>1. Claude no Excel: Metodologia de Análise em 5 Etapas</h3>
+        <p>
+          Usando uma planilha real de <strong>inadimplência de condomínio</strong> (abas de Janeiro a Maio), o primeiro comando consolida todas as abas mensais em uma única aba <code>Consolidado</code>. A partir dela, aplica-se o fluxo de 5 etapas:
+        </p>
+
+        <div class="flow-diagram">
+          <div class="flow-step">
+            <div class="step-tag">Etapa 1</div>
+            <strong>Panorama Geral</strong>
+            <span>Total devido, taxa de inadimplência, Top 10 devedores e tipo de cobrança.</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Etapa 2</div>
+            <strong>Concentração</strong>
+            <span>Quebra por torre, evolução mensal com gráfico e tipo de unidade.</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Etapa 3</div>
+            <strong>Análise de Risco</strong>
+            <span>Classificação por gravidade (Atenção, Moderado, Alto, Crítico &gt; 90d).</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Etapa 4</div>
+            <strong>Impacto Financeiro</strong>
+            <span>Coluna <code>Valor Atualizado</code> com multa de 2% + juros de 1%/mês e projeção.</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Etapa 5</div>
+            <strong>Relatório Executivo</strong>
+            <span>Cards com 5 KPIs, diagnóstico, perfil dos devedores e plano de ação.</span>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <span class="callout-title">Dica crítica no Excel: Valores Colados vs. Fórmulas ("Relatório Vivo")</span>
+          Para ganhar velocidade, o Claude pode preencher resultados como valores estáticos colados. Se você precisa de uma planilha dinâmica que recalcule quando novos meses forem inseridos, peça explicitamente para ele construir as abas usando <strong>fórmulas do Excel</strong> (como <code>SE</code>, <code>CONT.SE</code>, <code>PROCV</code>, <code>SOMARPRODUTO</code>, <code>DESLOC</code>, <code>INDIRETO</code>).
+        </div>
+
+        <h3>2. Claude no PowerPoint: Fluxo em 3 Passos &amp; Comunicação com Excel</h3>
+        <p>
+          Com a planilha aberta ao lado do PowerPoint, o painel do Claude exibe o arquivo como <strong>Connected File</strong>. Ao pedir a criação dos slides, o agente do PowerPoint envia uma solicitação ao agente do Excel, que compila as abas e exporta um JSON automaticamente para montar os slides.
+        </p>
+
+        <ol>
+          <li><strong>Construção contextualizada:</strong> informe as abas disponíveis, o número exato de slides (ex.: 7), o público-alvo e o tom. O Claude executa uma etapa automática de verificação (detectando <em>overlap</em>, contraste e texto transbordando), mas você deve revisar manualmente para corrigir eventuais slides vazios ou duplicados.</li>
+          <li><strong>Refinamento da narrativa:</strong> peça títulos conclusivos baseados em insights (ex.: <em>"Março e Maio: meses de alerta"</em>, <em>"Torre D lidera acima do limite"</em>), destaque financeiro concreto, próximos passos e um slide extra de <strong>Q&amp;A</strong> com 5 perguntas difíceis que o público pode fazer.</li>
+          <li><strong>Adaptação por audiência (mesmos dados, lentes diferentes):</strong></li>
+        </ol>
+
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>Para o Síndico</h4>
+            <p>Foco operacional, impacto financeiro detalhado, evolução mensal e perguntas/respostas para conduzir reuniões.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Para o Conselho Deliberativo</h4>
+            <p>Risco financeiro na reserva, inadimplentes crônicos, critérios para acionar o jurídico e cenários (agora vs. 90 dias).</p>
+          </div>
+          <div class="mini-card">
+            <h4>Para Assembleia de Moradores</h4>
+            <p>Linguagem simples e visual ("a cada 10 taxas, 2 atrasam = ~20%"), impacto no elevador/portaria e como cada morador ajuda.</p>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <span class="callout-title">Sonnet vs. Opus 4.7 no PowerPoint</span>
+          O <strong>Sonnet</strong> é mais barato e gera ótimos resultados, enquanto o <strong>Opus 4.7</strong> executa criação e refatoração de múltiplos slides de forma visivelmente mais rápida e robusta.
+        </div>
+
+        <div class="lesson-footer-links">
+          <a href="https://claude.ai/public/artifacts/1dd7f9e9-2cde-4de1-80f6-9f4e6561ec4a" target="_blank" rel="noopener">📘 Guia Claude no Excel</a>
+          <a href="https://claude.ai/public/artifacts/b5732170-4193-46bb-a8cd-42012fec747d" target="_blank" rel="noopener">📙 Guia Claude no PowerPoint</a>
+          <a href="https://dlp.hashtagtreinamentos.com/no-code/arquivo/download?curso=ia&id=1TBQsagEN86U1liSRqKEpYJVKEVxBG2bh" target="_blank" rel="noopener">📁 Baixar Planilha da Aula 4</a>
+          <a href="https://www.youtube.com/watch?v=TWAae4Y9CTs" target="_blank" rel="noopener">▶ Assistir Aula 4 no YouTube</a>
+        </div>
+      </section>
+
+      <!-- AULA 5 -->
+      <section class="section-card searchable" id="aula-5">
+        <div class="section-header">
+          <div>
+            <span class="lesson-pill">Aula 05 • Conectividade</span>
+            <h2>Integrações com Outros Aplicativos e Protocolo MCP</h2>
+          </div>
+          <span class="lesson-duration">26 min 31 s • Vídeo 5</span>
+        </div>
+
+        <p>
+          Para evitar a perda de foco trocando de abas o tempo todo, o Claude conecta-se diretamente a ferramentas como <strong>Google Drive, Gmail, Google Calendar, Slack, Asana, Figma, Microsoft 365 (SharePoint, OneDrive, Outlook, Teams), Notion, Monday, Supabase, Databricks</strong> e centenas de outros serviços.
+        </p>
+
+        <h3>1. O que é MCP (Model Context Protocol)?</h3>
+        <p>
+          O <strong>MCP</strong> é o protocolo universal que padroniza como o Claude conversa com sistemas externos. Na aula, três analogias explicam seu papel:
+        </p>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>Cabo USB-C</h4>
+            <p>Um único conector padrão capaz de ligar dispositivos e marcas diferentes sem adaptadores específicos para cada um.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Tradutor Universal</h4>
+            <p>Você escreve em português natural; o MCP traduz sua intenção para a API da ferramenta e devolve a resposta legível.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Sistema Pix</h4>
+            <p>Uma linguagem comum entre bancos distintos para transferir dados e valores de forma instantânea e padronizada.</p>
+          </div>
+        </div>
+
+        <h3>2. Configuração, Permissões e Resolução de Erros</h3>
+        <ol>
+          <li>No aplicativo Claude, clique em <strong>Customize → Conectar aplicativos</strong> e filtre por categoria (ex.: Dados, Comunicação, Web, Código).</li>
+          <li>Clique no botão <code>+</code> do conector desejado para autenticar via OAuth na sua conta.</li>
+          <li><strong>Se houver erro ao conectar no app desktop:</strong> vá na lista de conectores, clique em <em>Desvincular</em> ou use <strong>Copiar link</strong> e cole no navegador para concluir a autorização online; depois reabra/sincronize no app.</li>
+          <li><strong>Inspect &amp; Permissões:</strong> clique no conector para ver exatamente quais ferramentas ele expõe (por exemplo, o conector do Gmail permite ler e criar <strong>rascunhos</strong>, mas não enviar e-mails diretamente) e defina por ação: <em>Sempre permitir</em>, <em>Requer aprovação</em> ou <em>Bloqueado</em>.</li>
+        </ol>
+
+        <h3>3. Fluxos Práticos Demonstrados</h3>
+        <ul>
+          <li><strong>Google Drive (Google Sheets):</strong> sem precisar copiar URL ou caminho, basta pedir: <em>"Acesse o Google Drive, procure a planilha X e faça uma análise semanal"</em>. O Claude localiza o arquivo, lê as 120+ linhas e constrói um mini-dashboard semanal e mensal (receita, leads, NPS).</li>
+          <li><strong>Gmail:</strong> pedir um resumo geral dos últimos e-mails da caixa de entrada, identificar pendências (ex.: tarefas do Asana ou cobranças) e solicitar a criação de <strong>rascunhos de resposta</strong> em múltiplos tons (direto e simpático) salvos na conta.</li>
+          <li><strong>Fluxo combinado:</strong> extrair análise de dados do Google Sheets via MCP e enviar o contexto estruturado para gerar apresentações no PowerPoint.</li>
+        </ul>
+
+        <div class="lesson-footer-links">
+          <a href="https://dlp.hashtagtreinamentos.com/no-code/arquivo/download?curso=ia&id=1Kz_7VYQ4zNfruuAuMM2uLmfQFGUR5S6v" target="_blank" rel="noopener">📁 Baixar Base da Aula 5</a>
+          <a href="https://www.youtube.com/watch?v=XBp0_zwrDUA" target="_blank" rel="noopener">▶ Assistir Aula 5 no YouTube</a>
+        </div>
+      </section>
+
+      <!-- AULA 6 -->
+      <section class="section-card searchable" id="aula-6">
+        <div class="section-header">
+          <div>
+            <span class="lesson-pill">Aula 06 • Desenvolvimento com IA</span>
+            <h2>Claude Code: Construa Qualquer Projeto do Zero ao Deploy</h2>
+          </div>
+          <span class="lesson-duration">37 min 08 s • Vídeo 6</span>
+        </div>
+
+        <p>
+          O <strong>Claude Code</strong> é o agente da Anthropic voltado para engenharia e criação de software: ele lê diretórios locais, planeja alterações, escreve código, executa comandos no terminal, depura erros, roda testes e prepara projetos completos para publicação — mesmo que você não seja programador.
+        </p>
+
+        <h3>1. Fundamentos: Prompt Estruturado, <code>CLAUDE.md</code> e Organização</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Arquivo <code>CLAUDE.md</code></h4>
+            <p>Arquivo Markdown salvo na raiz do projeto. O Claude Code o lê automaticamente no início de cada sessão — ideal para registrar regras, stack escolhida, padrões visuais e convenções que você não quer repetir.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Separação de Responsabilidades &amp; Kebab-Case</h4>
+            <p><strong>HTML</strong> (estrutura) • <strong>CSS/Tailwind</strong> (visual) • <strong>JS/React</strong> (comportamento) • <code>assets/</code> (fotos, fontes, ícones) • <code>README.md</code> (documentação). Nomeie arquivos e pastas em <em>kebab-case</em>: tudo minúsculo, sem acentos e separado por hífen (ex.: <code>cardapio-burger-da-hashtag</code>).</p>
+          </div>
+        </div>
+
+        <div class="tree">projeto-cardapio/
+├── CLAUDE.md          # Instruções persistentes do projeto lidas a cada sessão
+├── README.md          # Documentação do projeto para portfólio
+├── package.json       # "Manual" do projeto com scripts (dev, build)
+├── netlify.toml       # Configuração de publicação na Netlify
+├── src/               # Código-fonte (HTML, CSS/Tailwind, JS/React)
+├── assets/            # Imagens, fontes e ícones
+└── dist/              # Pasta gerada por "npm run build" pronta para deploy</div>
+
+        <h3>2. Modos de Operação e Estratégia de Modelos</h3>
+        <ul>
+          <li><strong>Modos de permissão:</strong> <em>Solicitar permissões</em> (controle total), <em>Modo Automático</em> (equilíbrio), <em>Ignorar permissões</em> (execução contínua) e <strong>Modo de Planejamento</strong> (fundamental: o Claude apresenta o plano técnico e visual antes de alterar qualquer arquivo).</li>
+          <li><strong>Estratégia de modelos:</strong> use o <strong>Opus</strong> para planejar e criar a fundação do projeto; alterne para o <strong>Sonnet</strong> no desenvolvimento cotidiano e recorra ao Opus se encontrar travamentos complexos.</li>
+        </ul>
+
+        <h3>3. Jornada do Projeto Prático ("Cardápio Burger da Hashtag") em 3 Prompts</h3>
+        <div class="flow-diagram">
+          <div class="flow-step">
+            <div class="step-tag">Prompt 1</div>
+            <strong>Fundação &amp; Stack</strong>
+            <span>Define objetivo, contexto, stack (React + Vite + Tailwind) e <code>netlify.toml</code>.</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Prompt 2</div>
+            <strong>Conteúdo &amp; UI</strong>
+            <span>Cria cabeçalho, filtros (Hambúrgueres, Bebidas, Sobremesas) e cards elegantes.</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Teste Local</div>
+            <strong><code>npm run dev</code></strong>
+            <span>Sobe servidor em <code>localhost:5173</code> para testar filtros e layout ao vivo.</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Prompt 3</div>
+            <strong>Imagens &amp; Fallback</strong>
+            <span>Adiciona fotos reais do Unsplash + rede de proteção caso alguma URL quebre.</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Deploy</div>
+            <strong>Build &amp; Netlify</strong>
+            <span>Roda <code>npm run build</code> (gera <code>dist/</code>) e arrasta a pasta na Netlify.</span>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <span class="callout-title">Por que dois projetos com o mesmo objetivo ficam diferentes?</span>
+          IA é probabilística: se você não especificar paleta exata (claro/escuro), tipografia, espaçamentos e seções em detalhe, cada execução produzirá variações visuais. Use sites de referência e peça para a IA analisar e extrair o guia de estilo antes de codar.
+        </div>
+
+        <div class="lesson-footer-links">
+          <a href="https://dlp.hashtagtreinamentos.com/no-code/arquivo/download?curso=ia&id=14WjFUdurvfYBlUzpbZeJnGQ7Por73iHJ" target="_blank" rel="noopener">📁 Baixar Guia/Arquivos da Aula 6</a>
+          <a href="https://www.youtube.com/watch?v=iBCukXxsOxA" target="_blank" rel="noopener">▶ Assistir Aula 6 no YouTube</a>
+        </div>
+      </section>
+
+      <!-- AULA 7 -->
+      <section class="section-card searchable" id="aula-7">
+        <div class="section-header">
+          <div>
+            <span class="lesson-pill">Aula 07 • Escalabilidade e Padronização</span>
+            <h2>Claude 10x Mais Inteligente com Skills</h2>
+          </div>
+          <span class="lesson-duration">28 min 09 s • Vídeo 7</span>
+        </div>
+
+        <p>
+          <strong>Skills</strong> são manuais de treinamento e instruções personalizadas que ensinam o Claude a executar tarefas do seu jeito — com consistência, scripts e padrões definidos. Em vez de reescrever o mesmo prompt toda semana, você cria a skill uma única vez; o Claude a ativa automaticamente pelo contexto (ou via comando <code>/nome-da-skill</code>) nos três ambientes: <strong>Chat</strong>, <strong>Cowork</strong> e <strong>Code</strong>.
+        </p>
+
+        <h3>1. Anatomia de uma Skill</h3>
+        <div class="tree">minha-skill/
+├── SKILL.md       # [Obrigatório] Coração da skill: metadados + passo a passo detalhado
+├── scripts/       # [Opcional] Scripts executáveis (ex.: Python para gerar Word/PPTX/PDF ou CSV)
+├── references/    # [Opcional] Documentação de apoio, checklists e exemplos de preenchimento
+├── assets/        # [Opcional] Fontes, templates HTML e recursos visuais
+└── agents/        # [Opcional] Subagentes especializados (ex.: analyzer, comparator, grader)</div>
+
+        <div class="callout">
+          <span class="callout-title">Regra de ouro ao escrever um <code>SKILL.md</code></span>
+          Não escreva objetivos genéricos ("preaqueça o forno e asse o bolo"). Escreva instruções operacionais precisas ("preaqueça a 160°C, asse por X minutos a 200°C"), detalhando entradas esperadas, validações e formato de saída. Se ficar grande demais, divida em skills menores e combináveis.
+        </div>
+
+        <h3>2. Onde Encontrar, Instalar e Testar Skills</h3>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>Nativas do Claude</h4>
+            <p>Em <em>Customize → Criar novas habilidades → Explorar</em>: <strong>Skill Creator</strong> (cria novas skills), <strong>Canvas Design</strong> (eleva muito o design de apps), <strong>MCP Builder</strong>, <strong>Theme Factory</strong>, além de skills para <strong>Word</strong> e <strong>PPTX</strong>.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Bibliotecas Públicas</h4>
+            <p><a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> (ranking por instalações, ex.: <em>Vercel React Best Practices</em>, instalável com comando no Claude Code) e <a href="https://skillsmp.com" target="_blank" rel="noopener">skillsmp.com</a> (categorizado por negócios, finanças, jurídico — ex.: <em>Legal Advisor</em>, pesquisa).</p>
+          </div>
+          <div class="mini-card">
+            <h4>Upload Manual &amp; GitHub</h4>
+            <p>É possível subir arquivos <code>.md</code>, <code>.zip</code> ou <code>.skill</code> diretamente na tela de habilidades. Destaque da aula: skill <strong>Caveman</strong>, que reduz o consumo de tokens nos modos <em>Light</em>, <em>Full</em> e <em>Ultra</em>.</p>
+          </div>
+        </div>
+
+        <h3>3. Quando Criar Sua Própria Skill?</h3>
+        <p><strong>Critério prático da aula:</strong> <em>"Se você digita o mesmo prompt toda semana, está na hora de criar uma skill."</em></p>
+        <ul>
+          <li><strong>Revisão de Código (Pull Requests):</strong> checklist automático de testes obrigatórios, separação de responsabilidades e segurança.</li>
+          <li><strong>Análise Exploratória de Dados:</strong> script em Python acoplado à skill para ler qualquer CSV enviado, checar qualidade e gerar gráficos padrão com um comando curto.</li>
+          <li><strong>Relatório Semanal com Power BI:</strong> exportar/salvar como projeto <code>.pbit</code> (formato legível pelo Claude) e gerar automaticamente variações semanais e resumo executivo.</li>
+        </ul>
+
+        <div class="lesson-footer-links">
+          <a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener">🐙 Repositório Skill Caveman</a>
+          <a href="https://skills.sh" target="_blank" rel="noopener">🧩 Diretório skills.sh</a>
+          <a href="https://skillsmp.com" target="_blank" rel="noopener">🛒 Marketplace skillsmp.com</a>
+          <a href="https://dlp.hashtagtreinamentos.com/no-code/arquivo/download?curso=ia&id=1NRk48Ojq5bxeBeNxhWz22-3zFE4rqGzh" target="_blank" rel="noopener">📁 Material da Aula 7</a>
+          <a href="https://www.youtube.com/watch?v=Jp5fuak-qF0" target="_blank" rel="noopener">▶ Assistir Aula 7 no YouTube</a>
+        </div>
+      </section>
+
+      <!-- RECURSOS FINAIS -->
+      <section class="section-card searchable" id="recursos">
+        <div class="section-header">
+          <div>
+            <span class="lesson-pill">Referência Rápida</span>
+            <h2>Guia Rápido de Decisão, Links Oficiais e Checklist</h2>
+          </div>
+          <span class="lesson-duration">Página de Consulta</span>
+        </div>
+
+        <h3>1. Qual Recurso do Claude Escolher em Cada Cenário?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Necessidade</th>
+                <th>Recurso / Modo Ideal</th>
+                <th>Modelo Sugerido</th>
+                <th>Dica do Curso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dúvidas rápidas, rascunhos, resumos</td>
+                <td><strong>Claude Chat</strong></td>
+                <td>Haiku ou Sonnet</td>
+                <td>Use <em>Projetos</em> para manter contexto fixo.</td>
+              </tr>
+              <tr>
+                <td>Dashboards, mini-apps e ferramentas visuais</td>
+                <td><strong>Artefatos</strong></td>
+                <td>Sonnet</td>
+                <td>Peça em <em>React/HTML publicável</em> para gerar link.</td>
+              </tr>
+              <tr>
+                <td>Organizar pastas, PDFs, recibos locais</td>
+                <td><strong>Claude Cowork</strong></td>
+                <td>Sonnet</td>
+                <td>Restrinja à pasta e proíba apagar arquivos.</td>
+              </tr>
+              <tr>
+                <td>Planilhas financeiras e apresentações</td>
+                <td><strong>Suplementos Office</strong></td>
+                <td>Sonnet / Opus 4.7</td>
+                <td>Peça fórmulas no Excel; adapte slides por audiência.</td>
+              </tr>
+              <tr>
+                <td>Ler Google Sheets, resumir e rascunhar Gmail</td>
+                <td><strong>Conectores MCP</strong></td>
+                <td>Sonnet</td>
+                <td>Configure permissões por ação no conector.</td>
+              </tr>
+              <tr>
+                <td>Sites e sistemas completos do zero ao ar</td>
+                <td><strong>Claude Code</strong></td>
+                <td>Opus → Sonnet</td>
+                <td>Use <code>CLAUDE.md</code>, Modo Planejamento e Netlify.</td>
+              </tr>
+              <tr>
+                <td>Tarefas repetitivas toda semana</td>
+                <td><strong>Skills (<code>SKILL.md</code>)</strong></td>
+                <td>Sonnet / Opus</td>
+                <td>Funciona no Chat, Cowork e Code; teste e ajuste.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Checklist Prático antes de Começar</h3>
+        <ul>
+          <li><strong>Dados primeiro:</strong> organize seu CSV/Excel ou diretório antes de escrever o prompt.</li>
+          <li><strong>Contexto e formato:</strong> especifique público-alvo, estilo visual (claro/dark), stack técnica e onde será publicado.</li>
+          <li><strong>Segurança:</strong> conceda acesso apenas às pastas necessárias no Cowork e revise permissões de leitura/escrita no MCP.</li>
+          <li><strong>Iteração contínua:</strong> valide localmente (<code>npm run dev</code>), revise slides/fórmulas manualmente e transforme rotinas recorrentes em Skills.</li>
+        </ul>
+
+        <h3>3. Links Centrais e Ferramentas Citadas</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Links Centrais do Curso</h4>
+            <ul>
+              <li><a href="https://dlp.hashtagtreinamentos.com/no-code/minicurso/curso-basico-claude/obrigado?curso=claude&aula=1" target="_blank" rel="noopener">Página Oficial do Minicurso</a></li>
+              <li><a href="https://youtube.com/playlist?list=PLp8AftP4p8Fv4lnKoA4hiMGjY6pACpgr-&si=g_9wl8x03cmQpXuF" target="_blank" rel="noopener">Playlist Completa no YouTube</a></li>
+              <li><a href="https://drive.google.com/drive/folders/1IvziMqpbMJ2vQYAZc64hz6SRirwvClEj" target="_blank" rel="noopener">Pasta Geral de Arquivos (Google Drive)</a></li>
+              <li><a href="https://www.hashtagtreinamentos.com/curso-basico-de-claude-no-code" target="_blank" rel="noopener">Artigo Completo no Blog Hashtag</a></li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Ferramentas Citadas nas Aulas</h4>
+            <ul>
+              <li><strong>Claude Web / Desktop:</strong> <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></li>
+              <li><strong>Deploy Estático:</strong> <a href="https://www.netlify.com" target="_blank" rel="noopener">Netlify</a> (<em>Drag &amp; Drop</em> da pasta <code>dist/</code>)</li>
+              <li><strong>Banco de Imagens:</strong> <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></li>
+              <li><strong>Diretórios de Skills:</strong> <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> • <a href="https://skillsmp.com" target="_blank" rel="noopener">skillsmp.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Scroll progress & active nav
+    const progressBar = document.getElementById('progressBar');
+    const sections = Array.from(document.querySelectorAll('section.section-card'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+    function onScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+
+      let currentId = sections[0]?.id;
+      for (const sec of sections) {
+        if (sec.classList.contains('hidden-by-search')) continue;
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 140) currentId = sec.id;
+      }
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Close mobile sidebar when clicking link
+    navLinks.forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('open');
+      });
+    });
+
+    // Search filter
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      sections.forEach(sec => {
+        const match = !q || sec.innerText.toLowerCase().includes(q);
+        sec.classList.toggle('hidden-by-search', !match);
+      });
+    });
+
+    // Copy prompt helper
+    function copyPrompt(btn) {
+      const pre = btn.closest('.prompt-box').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copiado!';
+        setTimeout(() => (btn.textContent = orig), 1500);
+      });
+    }
+  </script>
+</body>
+</html>
