@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checklist da primeira CNH na Bahia</title>
+<meta name="claude:search" content="Checklist interativo das seis etapas para tirar a primeira CNH na Bahia, com custos, prazos e como fazer cada uma. O progresso é marcado numa trilha em forma de estrada.">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1f4;--card:#fff;--ink:#18222d;--muted:#526170;--road:#38424d;--sign:#f5c400;--ok:#14804a;--line:#d5dce3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12181f;--card:#1b232c;--ink:#edf1f5;--muted:#a9b6c3;--road:#4a5663;--ok:#4cc48a;--line:#303b47;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12181f;--card:#1b232c;--ink:#edf1f5;--muted:#a9b6c3;--road:#4a5663;--ok:#4cc48a;--line:#303b47;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px 48px}
+header{background:var(--sign);color:#18222d;border-radius:12px;padding:22px;border:3px solid #18222d}
+h1{margin:0 0 6px;font-size:1.9rem;line-height:1.15;font-weight:800}
+header p{margin:0}
+.prog{margin:20px 0;font-weight:600}
+progress{width:100%;height:12px;accent-color:var(--ok)}
+ol{list-style:none;margin:0;padding:0}
+ol>li{position:relative;padding:0 0 16px 44px}
+ol>li::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:24px;background:var(--road)}
+ol>li::after{content:"";position:absolute;left:15px;top:0;bottom:0;border-left:2px dashed var(--sign)}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+li.done article{border:2px solid var(--ok)}
+label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--ok)}
+h2{margin:0;font-size:1.15rem;font-weight:800;line-height:1.3}
+h3{margin:14px 0 2px;font-size:.95rem;font-weight:800}
+article p{margin:4px 0}
+.price{font-weight:800}
+.note{color:var(--muted);font-size:.9rem}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+a{color:inherit}
+#ini{width:auto;height:auto;font:inherit;padding:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:8px 0;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal div{min-height:44px;padding:2px;border-radius:6px;font-size:.9rem}
+.cal .ev{background:var(--sign);color:#18222d;font-weight:800}
+.cal .vence{outline:2px solid #d93b30}
+.cal small{display:block;font-size:.7rem}
+#datas{padding-left:18px}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sign);color:#18222d;border:3px solid #18222d;border-radius:12px;padding:12px 16px;font-size:1.2rem;font-weight:800}
+.prog progress{display:block;height:18px}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:800}
+@media print{button,.prog{display:none}li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Sua primeira CNH, passo a passo</h1>
+<p>Categorias A (moto) e B (carro) na Bahia. Marque cada etapa ao concluir.</p>
+</header>
+<p role="note" style="border:2px solid #d93b30;border-radius:8px;padding:12px"><strong>⚠️ Atenção:</strong> suas mudanças são salvas automaticamente, somente neste navegador e neste aparelho. Ao limpar o histórico, se a opção “Cookies e outros dados do site” estiver marcada, <strong>tudo o que foi salvo será apagado</strong>. A aba anônima também não guarda os dados.</p>
+<p class="note">Antes de começar: ter 18 anos ou mais, saber ler e escrever e ter documento de identidade e CPF.</p>
+<article style="margin-bottom:20px">
+<h2>Posso pular etapas?</h2>
+<details><summary>1. Curso teórico</summary><h3>Posso pular?</h3><p>Não.</p><h3>Posso deixar para depois?</h3><p>Sim. Ele pode ser feito depois do laudo ou dos exames de saúde, mas precisa estar concluído antes da prova teórica.</p><h3>Precisa ser a primeira etapa?</h3><p>Não necessariamente, mas é o começo recomendado.</p><h3>Tem custo ou carga horária mínima?</h3><p>Pelo aplicativo CNH do Brasil é gratuito. A regra nacional não fixa carga horária mínima.</p><h3>Se eu reprovar na prova, refaço o curso?</h3><p>A norma nacional não traz essa exigência.</p></details>
+<details><summary>2. Laudo</summary><h3>Posso pular?</h3><p>Não.</p><h3>Posso deixar para depois?</h3><p>Sim, pode ficar para depois do curso. Sem ele e sem a biometria, você não faz o exame médico nem o psicoteste.</p><h3>Onde faço e quanto custa?</h3><p>No SAC, R$ 180,00 na primeira habilitação.</p><h3>O laudo vence?</h3><p>Segundo o Detran-BA, não tem mais prazo de validade.</p></details>
+<details><summary>3. Exames</summary><h3>Posso pular?</h3><p>Não.</p><h3>Posso deixar para depois?</h3><p>O médico e o psicoteste podem esperar, mas precisam ser feitos antes da prova teórica. O toxicológico pode ficar para perto da prova prática.</p><h3>Posso fazer o toxicológico logo no início?</h3><p>Pode, mas ele vale 90 dias. Se vencer antes da emissão da Permissão, pode ser preciso pagar outro.</p><h3>E se o toxicológico der positivo?</h3><p>É preciso esperar 90 dias para repetir.</p><h3>Uso algum remédio. O que faço?</h3><p>Informe ao laboratório na coleta e leve a receita.</p></details>
+<details><summary>4. Prova teórica</summary><h3>Posso pular?</h3><p>Não.</p><h3>Posso deixar para depois?</h3><p>Sim. O processo não tem mais o limite de 12 meses. Confira apenas a validade dos exames.</p><h3>E se eu reprovar?</h3><p>Pode tentar de novo, sem limite de tentativas. A segunda pode ser feita sem taxa adicional.</p><h3>Quantos acertos preciso?</h3><p>Pelo menos 20 das 30 questões.</p></details>
+<details><summary>5. Aulas práticas</summary><h3>Posso pular?</h3><p>Não. São no mínimo 2 horas, mesmo para quem já sabe dirigir.</p><h3>Posso deixar para depois?</h3><p>Sim, depois de aprovado na prova teórica. Confira o prazo do seu pacote.</p><h3>Posso começar antes da prova teórica?</h3><p>Não. É preciso ter a LADV.</p><h3>Preciso de autoescola?</h3><p>Não obrigatoriamente: pode ser instrutor autônomo credenciado.</p><h3>Posso fazer mais de 2 horas?</h3><p>Sim, conforme a sua necessidade e o seu pacote.</p></details>
+<details><summary>6. Exame prático</summary><h3>Posso pular?</h3><p>Não.</p><h3>Posso deixar para depois?</h3><p>Sim, você pode agendar quando se sentir preparado. Confira se o toxicológico ainda estará válido.</p><h3>O que reprova?</h3><p>Somar mais de 10 pontos em falhas durante a prova.</p><h3>E se eu reprovar?</h3><p>Não há limite de tentativas. A segunda não tem taxa do Detran, mas o veículo e as aulas extras podem ser cobrados.</p><h3>Posso usar carro automático?</h3><p>Sim, a Bahia permite.</p></details>
+</article>
+ <article style="margin-bottom:20px">
+<h2>Calendário sugerido</h2>
+<p><label for="ini">Data de início:</label> <input type="date" id="ini"></p>
+<div class="nav"><button type="button" id="ant" aria-label="Mês anterior">‹</button><strong id="mes" aria-live="polite"></strong><button type="button" id="prox" aria-label="Próximo mês">›</button></div>
+<div class="cal" id="cal"></div>
+<ul id="datas"></ul>
+<p role="note" style="background:var(--sign);color:#18222d;border:3px solid #18222d;border-radius:8px;padding:12px"><strong>⚠️ Estas datas NÃO são prazos oficiais</strong> nem agendamentos. São apenas sugestões e dependem de vagas e resultados. Fins de semana passam para segunda; feriados não são considerados.</p>
+</article>
+<div class="prog"><span id="txt" aria-live="polite"></span><progress id="bar" max="6" value="0"></progress></div>
+<ol>
+<li><article>
+<label><input type="checkbox"><h2>1. 📱 Curso teórico</h2></label>
+<p class="price">Gratuito</p>
+<h3>Como fazer</h3>
+<p>Baixe o aplicativo CNH do Brasil, entre com sua conta gov.br e faça o curso disponibilizado pelo governo.</p>
+<h3>Prazo</h3>
+<p>Não há prazo informado para concluir o curso.</p>
+</article></li>
+<li><article>
+<label><input type="checkbox"><h2>2. 📄 Emissão do laudo</h2></label>
+<p class="price">R$ 180,00 (primeira habilitação)</p>
+<h3>Como fazer</h3>
+<p>Vá a um posto do SAC com identidade, CPF e comprovante de residência (leve originais). Pague e retire o laudo e faça a biometria e a foto. Consulte se o posto exige agendamento.</p>
+<h3>Prazo</h3>
+<p>O laudo não tem mais prazo de validade, segundo o Detran-BA.</p>
+</article></li>
+<li><article>
+<label><input type="checkbox"><h2>3. 🩺 Exames médico, psicoteste e toxicológico</h2></label>
+<p class="price">Médico + psicoteste: R$ 180,00<br>Toxicológico: de R$ 110,00 a R$ 160,00, conforme o local de coleta</p>
+<p>São três exames obrigatórios:</p>
+<h3>Exame médico (aptidão física e mental)</h3>
+<p><strong>Como fazer:</strong> após o laudo, na clínica indicada pelo DETRAN.<br><strong>Prazo:</strong> validade de até 10 anos (menos de 50 anos), 5 anos (de 50 a 69) ou 3 anos (70 ou mais). O médico pode reduzir esse prazo.</p>
+<h3>Psicoteste (avaliação psicológica)</h3>
+<p><strong>Como fazer:</strong> na clínica indicada pelo DETRAN.<br><strong>Prazo:</strong> não encontramos prazo de validade específico para a primeira habilitação.</p>
+<h3>Toxicológico</h3>
+<p><strong>Como fazer:</strong> em laboratório credenciado, com amostra de cabelo, pelos ou unhas.<br><strong>Prazo:</strong> vale 90 dias a partir da coleta. O Detran-BA recomenda fazê-lo perto da prova prática. Se der positivo, é preciso esperar 90 dias para repetir.</p>
+</article></li>
+<li><article>
+<label><input type="checkbox"><h2>4. 📝 Prova teórica</h2></label>
+<p class="price">30 questões, mínimo de 20 acertos</p>
+<h3>Como fazer</h3>
+<p>Com o curso concluído e apto nos exames, agende no <a href="https://servicos.detran.ba.gov.br" target="_blank" rel="noopener">portal de serviços do Detran-BA</a> (login gov.br). A prova é presencial; leve documento oficial. Consulte a taxa do exame.</p>
+<h3>Prazo</h3>
+<p>Não há mais o limite de 12 meses para o processo de habilitação.</p>
+</article></li>
+<li><article>
+<label><input type="checkbox"><h2>5. 🚗🏍️ Aulas práticas</h2></label>
+<p class="price">Conforme o seu pacote (mínimo legal de 2 horas)</p>
+<h3>Como fazer</h3>
+<p>Aprovado na teórica e com a documentação regular, você recebe a Licença de Aprendizagem (LADV). Só então comece as aulas, com autoescola ou instrutor credenciado.</p>
+<h3>Prazo</h3>
+<p>Não há prazo informado para concluir as aulas.</p>
+</article></li>
+<li><article>
+<label><input type="checkbox"><h2>6. 🏁 Exame prático do DETRAN</h2></label>
+<h3>Como fazer</h3>
+<p>Concluídas as aulas, agende o exame prático e compareça com documento oficial e a LADV. Consulte a taxa do exame. O toxicológico precisa estar negativo e válido.</p>
+<h3>Prazo</h3>
+<p>Não há prazo informado para marcar o exame. Aprovado, você recebe a Permissão para Dirigir, válida por 1 ano, antes da CNH definitiva.</p>
+</article></li>
+</ol>
+<p class="note" id="salvo" role="status"></p>
+<button id="reset" type="button">Limpar marcações</button>
+<p class="note">Informações consultadas em 22/12/2026. Regras e valores podem mudar: confirme no Detran-BA ou no SAC.</p>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')],K='cnh-check';
+let s=[];try{s=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+function draw(){let n=0;boxes.forEach(b=>{b.closest('li').classList.toggle('done',b.checked);if(b.checked)n++});bar.value=n;txt.textContent=n===6?'Todas as 6 etapas concluídas. Parabéns!':n+' de 6 etapas concluídas'}
+function save(){guardar(K,JSON.stringify(boxes.map(b=>b.checked)))}
+function guardar(k,v){try{localStorage.setItem(k,v);salvo.textContent='✓ Salvo automaticamente'}catch(e){salvo.textContent='Não foi possível salvar neste navegador.'}}
+boxes.forEach((b,i)=>{b.checked=!!s[i];b.onchange=()=>{draw();save()}});
+reset.onclick=()=>{boxes.forEach(b=>b.checked=false);draw();save()};
+draw();
+const plano=[[0,'E1','Começar o curso teórico'],[7,'E2','Emitir o laudo e fazer a biometria no SAC'],[12,'E3','Fazer o exame médico e o psicoteste'],[30,'E4','Fazer a prova teórica (com o curso concluído)'],[40,'E5','Começar as aulas práticas'],[45,'Tox','Coletar o exame toxicológico'],[70,'E6','Fazer o exame prático']];
+const soma=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const util=d=>d.getDay()===6?soma(d,2):d.getDay()===0?soma(d,1):d;
+let eventos=[],vista=new Date();
+function calendario(){
+const a=vista.getFullYear(),m=vista.getMonth();
+mes.textContent=new Date(a,m,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+let h=['D','S','T','Q','Q','S','S'].map(x=>'<div><b>'+x+'</b></div>').join('')+'<div></div>'.repeat(new Date(a,m,1).getDay());
+for(let d=1;d<=new Date(a,m+1,0).getDate();d++){
+const ev=eventos.filter(e=>e.data.getTime()===new Date(a,m,d).getTime());
+h+='<div class="'+(ev.length?'ev':'')+(ev.some(e=>e.tag==='Vence')?' vence':'')+'" title="'+ev.map(e=>e.txt).join('; ')+'">'+d+'<small>'+ev.map(e=>e.tag).join(' ')+'</small></div>'}
+cal.innerHTML=h}
+function planejar(){
+if(!ini.value){eventos=[];datas.innerHTML='';guardar('cnh-ini','');calendario();return}
+const [a,m,d]=ini.value.split('-').map(Number),base=new Date(a,m-1,d);
+eventos=plano.map(([n,tag,txt])=>({data:util(soma(base,n)),tag,txt}));
+const tox=eventos.find(e=>e.tag==='Tox');
+eventos.push({data:soma(tox.data,90),tag:'Vence',txt:'Último dia aproximado de validade do toxicológico'});
+datas.innerHTML=eventos.map(e=>'<li style="all:revert"><b>'+e.data.toLocaleDateString('pt-BR')+'</b> ('+e.tag+'): '+e.txt+'</li>').join('');
+vista=new Date(a,m-1,1);calendario();
+guardar('cnh-ini',ini.value)}
+function mudaMes(n){vista=new Date(vista.getFullYear(),vista.getMonth()+n,1);calendario();guardar('cnh-mes',vista.getFullYear()+'-'+vista.getMonth())}
+ant.onclick=()=>mudaMes(-1);
+prox.onclick=()=>mudaMes(1);
+ini.onchange=planejar;
+try{ini.value=localStorage.getItem('cnh-ini')||''}catch(e){}
+let mesSalvo,abertos=[];
+try{mesSalvo=localStorage.getItem('cnh-mes');abertos=JSON.parse(localStorage.getItem('cnh-faq'))||[]}catch(e){}
+planejar();
+if(mesSalvo){const [a,m]=mesSalvo.split('-').map(Number);vista=new Date(a,m,1);calendario();guardar('cnh-mes',mesSalvo)}
+const faqs=[...document.querySelectorAll('details')];
+faqs.forEach((d,i)=>{d.open=!!abertos[i];d.ontoggle=()=>guardar('cnh-faq',JSON.stringify(faqs.map(x=>x.open)))});
+salvo.textContent='';
+</script>
+</body>
+</html>
